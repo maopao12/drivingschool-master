@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.InstructorsMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.Instructors">
+            <id property="instructorId" column="instructor_id" />
+            <result property="name" column="name" />
+            <result property="gender" column="gender" />
+            <result property="phoneNumber" column="phone_number" />
+            <result property="email" column="email" />
+            <result property="teachingStyle" column="teaching_style" />
+            <result property="availableTimes" column="available_times" />
+            <result property="createdAt" column="created_at" />
+            <result property="updatedAt" column="updated_at" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        instructor_id,name,gender,phone_number,email,teaching_style,
+        available_times,created_at,updated_at
+    </sql>
+    <select id="getInstructorRankings" resultType="com.wwp.drivingschool.pojo.vo.InstructorRankingVO">
+        SELECT
+            i.instructor_id AS instructorId,
+            i.name,
+            i.avatar_url AS avatarUrl,
+            i.seniority,
+            i.license_type AS licenseType,
+            ROUND(AVG(r.rating), 2) AS avgRating,
+            COUNT(r.review_id) AS reviewCount
+        FROM instructors i
+                 LEFT JOIN reviews r ON i.instructor_id = r.instructor_id
+        GROUP BY i.instructor_id, i.name, i.avatar_url, i.seniority, i.license_type
+        ORDER BY avgRating DESC
+    </select>
+</mapper>

@@ -1,0 +1,37 @@
+server:
+  port: 3000
+
+spring:
+  datasource:
+    url: jdbc:mysql://106.52.178.140:3306/drivingschool?allowPublicKeyRetrieval=true&characterEncoding=utf-8&useSSL=false
+    username: root #自行配置 **粗体**
+    password: qZ6[MI3_vw #自行配置 **粗体**
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  servlet:
+    multipart:
+      max-file-size: 10MB #配置单个文件最大上传大小
+      max-request-size: 100MB   #配置单个请求最大上传大小(一次请求可以上传多个文件)
+  mvc:
+    pathmatch:
+      matching-strategy: ant_path_matcher
+  ai:
+    openai:
+      base-url: https://api.deepseek.com  # 不要加/v1
+      api-key: sk-2da53f94555b43f5bcaf94aab69a9530
+      chat:
+        options:
+          model: deepseek-chat
+aliyun:
+  oss:
+    endpoint: https://oss-cn-chengdu.aliyuncs.com
+    accessKeyId: LTAI5tBDyeNMYSAAATZsSDr9
+    accessKeySecret: 4P4mOA5tTwcWBaLOAg3ibCoXwNM1ek
+    bucketName: cqjtu-traffic
+mybatis-plus:
+  mapper-locations: classpath:mapper/*.xml
+  configuration:
+    map-underscore-to-camel-case: true #驼峰命名转换
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+  global-config:
+    db-config:
+      id-type: assign_uuid # 全局主键生成策略：UUID

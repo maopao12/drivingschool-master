@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.UserLessonProgressMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.UserLessonProgress">
+            <id property="id" column="id" />
+            <result property="userId" column="user_id" />
+            <result property="lessonId" column="lesson_id" />
+            <result property="watchedDuration" column="watched_duration" />
+            <result property="isCompleted" column="is_completed" />
+            <result property="lastWatchedTime" column="last_watched_time" />
+            <result property="createTime" column="create_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,lesson_id,watched_duration,is_completed,last_watched_time,
+        create_time
+    </sql>
+</mapper>

@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.CourseMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.Course">
+            <id property="id" column="id" />
+            <result property="name" column="name" />
+            <result property="description" column="description" />
+            <result property="coverUrl" column="cover_url" />
+            <result property="status" column="status" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,name,description,cover_url,status,create_time,
+        update_time
+    </sql>
+    <insert id="insertCourse">
+        INSERT INTO course (
+            name,
+            description,
+            cover_url
+        ) VALUES (
+                     #{dto.name},
+                     #{dto.description},
+                     #{dto.coverUrl}
+                 )
+    </insert>
+    <update id="updateStatusById">
+        UPDATE course
+        <set>
+            <if test="course.name != null and course.name != ''">
+                name = #{course.name},
+            </if>
+            <if test="course.description != null and course.description != ''">
+                description = #{course.description},
+            </if>
+            <if test="course.coverUrl != null and course.coverUrl != ''">
+                cover_url = #{course.coverUrl},
+            </if>
+            <if test="course.status != null">
+                status = #{course.status},
+            </if>
+        </set>
+        WHERE id = #{course.id}
+    </update>
+</mapper>

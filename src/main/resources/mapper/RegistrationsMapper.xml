@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.RegistrationsMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.Registrations">
+            <id property="registrationId" column="registration_id" />
+            <result property="userId" column="user_id" />
+            <result property="registrationType" column="registration_type" />
+            <result property="preferredTime" column="preferred_time" />
+            <result property="notes" column="notes" />
+            <result property="registrationDate" column="registration_date" />
+            <result property="status" column="status" />
+    </resultMap>
+    <select id="selectRegistrationsWithMaterialsByCondition" resultType="java.util.Map">
+        SELECT
+        r.registration_id AS registrationId,
+        r.user_id AS userId,
+        r.registration_type AS registrationType,
+        r.preferred_time AS preferredTime,
+        r.notes AS notes,
+        r.status AS registrationStatus,
+        sm.material_id AS materialId,
+        sm.id_card_front AS idCardFront,
+        sm.id_card_back AS idCardBack,
+        sm.id_physical_url AS idCardBack,
+        sm.photo AS photo,
+        sm.submission_status AS submissionStatus,
+        sm.submitted_at AS submittedAt,
+        sm.reviewed_at AS reviewedAt,
+        sm.reviewer_id AS reviewerId
+        FROM registrations r
+        LEFT JOIN submission_materials sm ON r.registration_id = sm.registration_id
+        WHERE 1=1
+        <if test="query.userId != null and query.userId != ''">
+            AND r.user_id = #{query.userId}
+        </if>
+        <if test="query.registrationType != null and query.registrationType != ''">
+            AND r.registration_type LIKE CONCAT('%', #{query.registrationType}, '%')
+        </if>
+        <if test="query.status != null">
+            AND r.status = #{query.status}
+        </if>
+        <if test="query.preferredTime != null and query.preferredTime != ''">
+            AND r.preferred_time LIKE CONCAT('%', #{query.preferredTime}, '%')
+        </if>
+        <if test="query.notes != null and query.notes != ''">
+            AND r.notes LIKE CONCAT('%', #{query.notes}, '%')
+        </if>
+        <if test="query.submissionStatus != null">
+            AND sm.submission_status = #{query.submissionStatus}
+        </if>
+    </select>
+    <select id="getByUserId" resultType="com.wwp.drivingschool.pojo.Registrations">
+        SELECT *
+        FROM registrations
+        WHERE user_id=#{userId}
+    </select>
+    <!-- 定义嵌套对象的 resultMap -->
+    <resultMap id="RegistrationWithMaterialsMap" type="com.wwp.drivingschool.pojo.dto.RegistrationWithMaterialsDTO">
+        <!-- 映射 registration 对象 -->
+        <association property="registration" javaType="com.wwp.drivingschool.pojo.Registrations">
+            <id property="registrationId" column="registration_id"/>
+            <result property="userId" column="user_id"/>
+            <result property="registrationType" column="registration_type"/>
+            <result property="preferredTime" column="preferred_time"/>
+            <result property="notes" column="notes"/>
+            <result property="registrationDate" column="registration_date"/>
+            <result property="status" column="status"/>
+        </association>
+
+        <!-- 映射 materials 对象 -->
+        <association property="materials" javaType="com.wwp.drivingschool.pojo.SubmissionMaterials">
+            <id property="materialId" column="material_id"/>
+            <result property="idCardFront" column="id_card_front"/>
+            <result property="idCardBack" column="id_card_back"/>
+            <result property="idPhysicalUrl" column="id_physical_url"/>
+            <result property="photo" column="photo"/>
+            <result property="submissionStatus" column="submission_status"/>
+            <result property="submittedAt" column="submitted_at"/>
+            <result property="reviewedAt" column="reviewed_at"/>
+            <result property="reviewerId" column="reviewer_id"/>
+        </association>
+    </resultMap>
+
+    <!-- 查询语句 -->
+    <select id="getAll" resultMap="RegistrationWithMaterialsMap">
+        SELECT
+            r.registration_id,
+            r.user_id,
+            r.registration_type,
+            r.preferred_time,
+            r.notes,
+            r.registration_date,
+            r.status,
+            m.material_id,
+            m.id_card_front,
+            m.id_card_back,
+            m.id_physical_url,
+            m.photo,
+            m.submission_status,
+            m.submitted_at,
+            m.reviewed_at,
+            m.reviewer_id
+        FROM registrations r
+                 LEFT JOIN submission_materials m ON r.registration_id = m.registration_id
+        WHERE r.user_id = #{userId}
+    </select>
+
+
+    <select id="selectRegistrations" resultType="com.wwp.drivingschool.pojo.vo.AssignmentVO">
+        SELECT
+            a.assignment_id,
+            a.assigned_at,
+            r.registration_type,
+            r.preferred_time,
+            u.name AS student_name,
+            u.phone_number,
+            a.status,
+            r.notes
+        FROM
+        registrations r
+        JOIN student_instructor_assignments a ON r.registration_id = a.registration_id
+        JOIN  users u ON r.user_id = u.user_id
+        WHERE
+        a.instructor_id = #{instructorId}
+        <if test=" name != null and name != ''">
+            AND (u.name LIKE CONCAT('%', #{name}, '%'))
+        </if>
+        <if test="status != null">
+            AND a.status = #{status}
+        </if>
+        ORDER BY
+        r.registration_date DESC
+    </select>
+
+</mapper>

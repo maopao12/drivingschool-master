@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.ExamScoresMapper">
+    <insert id="insertExamScore">
+        INSERT INTO exam_scores (
+        registration_id,
+        subject,
+        score,
+        exam_date,
+        status
+        ) VALUES (
+        #{examScores.registrationId},
+        #{examScores.subject},
+        #{examScores.score},
+        #{examScores.examDate},
+        #{examScores.status}
+        )
+    </insert>
+
+    <select id="selectScores" resultType="com.wwp.drivingschool.pojo.vo.ExamScoresVO">
+        SELECT es.*, u.name as user_name  FROM exam_scores es
+                JOIN registrations r ON es.registration_id = r.registration_id
+                JOIN users u ON r.user_id = u.user_id
+                WHERE u.name LIKE CONCAT('%', #{name}, '%')
+                  <if test="subject != null and subject != ''">
+                    AND es.subject = #{subject}
+                  </if>
+                  <if test="status != null and status != ''">
+                    AND es.status = #{status}
+                  </if>
+            <if test="startDate != null">
+                AND exam_date &gt;= #{startDate}
+            </if>
+            <if test="endDate != null">
+                AND exam_date &lt;= #{endDate}
+            </if>
+    </select>
+    <select id="selectExamScoresByRegistrationIdAndSubject" resultType="com.wwp.drivingschool.pojo.ExamScores">
+        SELECT *
+        FROM exam_scores
+        <where>
+            registration_id = #{registrationId}
+            <if test="subject != null and subject != ''">
+                AND subject = #{subject}
+            </if>
+        </where>
+    </select>
+    <select id="selectStudentExamsByInstructor" resultType="com.wwp.drivingschool.pojo.vo.StudentExamVO">
+        SELECT
+        r.registration_id AS registrationId,
+        u.user_id AS userId,
+        u.name,
+        u.gender,
+        u.phone_number AS phoneNumber,
+        u.id_card_number AS idCardNumber,
+        e.subject,
+        e.score,
+        e.status AS examStatus,
+        e.exam_date AS examDate
+        FROM student_instructor_assignments a
+        JOIN registrations r ON a.registration_id = r.registration_id
+        JOIN users u ON r.user_id = u.user_id
+        LEFT JOIN exam_scores e ON r.registration_id = e.registration_id
+        WHERE a.instructor_id = #{instructorId}
+        <if test="keyword != null and keyword != ''">
+            AND (u.name LIKE CONCAT('%', #{keyword}, '%')
+            OR u.phone_number LIKE CONCAT('%', #{keyword}, '%')
+            OR u.id_card_number LIKE CONCAT('%', #{keyword}, '%'))
+        </if>
+        ORDER BY u.name, e.subject
+    </select>
+</mapper>

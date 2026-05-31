@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.CourseLessonMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.CourseLesson">
+            <id property="id" column="id" />
+            <result property="chapterId" column="chapter_id" />
+            <result property="title" column="title" />
+            <result property="contentType" column="content_type" />
+            <result property="contentUrl" column="content_url" />
+            <result property="sort" column="sort" />
+            <result property="createTime" column="create_time" />
+            <result property="updateTime" column="update_time" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,chapter_id,title,content_type,content_url,duration_seconds,
+        sort,create_time,update_time
+    </sql>
+    <select id="selectByChapterId" resultType="com.wwp.drivingschool.pojo.CourseLesson">
+        SELECT *
+        FROM course_lesson
+        WHERE chapter_id = #{chapterId}
+        ORDER BY sort
+    </select>
+</mapper>

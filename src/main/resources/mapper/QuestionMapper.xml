@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.QuestionMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.Question">
+            <id property="questionid" column="questionId" />
+            <result property="content" column="content" />
+            <result property="optionA" column="option_A" />
+            <result property="optionB" column="option_B" />
+            <result property="optionC" column="option_C" />
+            <result property="optionD" column="option_D" />
+            <result property="answer" column="answer" />
+            <result property="analysis" column="analysis" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        questionId,content,option_A,option_B,option_C,option_D,
+        answer,analysis
+    </sql>
+
+</mapper>

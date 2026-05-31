@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.SubmissionMaterialsMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.SubmissionMaterials">
+            <id property="materialId" column="material_id" />
+            <result property="registrationId" column="registration_id" />
+            <result property="idCardFront" column="id_card_front" />
+            <result property="idCardBack" column="id_card_back" />
+            <result property="photo" column="photo" />
+            <result property="submissionStatus" column="submission_status" />
+            <result property="submittedAt" column="submitted_at" />
+            <result property="reviewedAt" column="reviewed_at" />
+            <result property="reviewerId" column="reviewer_id" />
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        material_id,registration_id,id_card_front,id_card_back,photo,submission_status,
+        submitted_at,reviewed_at,reviewer_id
+    </sql>
+</mapper>

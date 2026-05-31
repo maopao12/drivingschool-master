@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.wwp.drivingschool.mapper.PaymentsMapper">
+
+    <resultMap id="BaseResultMap" type="com.wwp.drivingschool.pojo.Payments">
+            <id property="paymentId" column="payment_id" />
+            <result property="registrationId" column="registration_id" />
+            <result property="paymentStatusCode" column="payment_status_code" />
+            <result property="paymentMethodCode" column="payment_method_code" />
+            <result property="transactionId" column="transaction_id" />
+            <result property="amountPaid" column="amount_paid" />
+            <result property="paymentDate" column="payment_date" />
+    </resultMap>
+    <update id="updatePaymentStatus">
+        UPDATE payments
+        SET payment_status_code = #{newStatus}
+        WHERE payment_id = #{paymentId}
+    </update>
+    <select id="selectPaymentsByUserId" resultType="com.wwp.drivingschool.pojo.Payments">
+        SELECT p.*
+        FROM payments p
+                 JOIN registrations r ON p.registration_id = r.registration_id
+        WHERE r.user_id = #{userId}
+    </select>
+    <select id="selectAllPaymentsWithUserInfo" resultType="com.wwp.drivingschool.pojo.vo.PaymentinfoVO">
+        SELECT
+        p.payment_id AS paymentId,
+        p.registration_id AS registrationId,
+        p.payment_status_code AS paymentStatusCode,
+        p.payment_method_code AS paymentMethodCode,
+        p.transaction_id AS transactionId,
+        p.amount_paid AS amountPaid,
+        p.payment_date AS paymentDate,
+
+        u.user_id AS userId,
+        u.username AS username,
+        u.name AS name,
+        u.phone_number AS phoneNumber,
+
+        r.registration_type AS registrationType,
+        r.preferred_time AS preferredTime,
+        r.status AS status
+
+        FROM payments p
+        JOIN registrations r ON p.registration_id = r.registration_id
+        JOIN users u ON r.user_id = u.user_id
+
+        <!-- 模糊查询条件 -->
+        <where>
+            <if test="username != null and username != ''">
+                AND u.username LIKE CONCAT('%', #{username}, '%')
+            </if>
+
+            <if test="phoneNumber != null and phoneNumber != ''">
+                AND u.phone_number LIKE CONCAT('%', #{phoneNumber}, '%')
+            </if>
+
+            <if test="registrationType != null and registrationType != ''">
+                AND r.registration_type LIKE CONCAT('%', #{registrationType}, '%')
+            </if>
+
+            <if test="paymentStatus != null">
+                AND p.payment_status_code = #{paymentStatus}
+            </if>
+
+            <if test="amountMin != null">
+                AND p.amount_paid >= #{amountMin}
+            </if>
+
+            <if test="amountMax != null">
+                AND p.amount_paid &lt;= #{amountMax}
+            </if>
+        </where>
+
+        ORDER BY p.payment_date DESC
+    </select>
+    <select id="getPaymentStatusById" resultType="java.lang.String">
+        SELECT payment_status_code
+        FROM payments
+        WHERE payment_id = #{paymentId}
+    </select>
+</mapper>
