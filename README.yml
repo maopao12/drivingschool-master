@@ -17,12 +17,12 @@ spring:
 aliyun:
   oss:
     endpoint: https://oss-cn-chengdu.aliyuncs.com
-    accessKeyId: LTAI5tBDyeNMYSAAATZsSDr9
-    accessKeySecret: 4P4mOA5tTwcWBaLOAg3ibCoXwNM1ek
+#    accessKeyId: LTAI5tBDyeNMYSAAATZsSDr9
+#    accessKeySecret: 4P4mOA5tTwcWBaLOAg3ibCoXwNM1ek
     bucketName: cqjtu-traffic
 mybatis-plus:
   mapper-locations: classpath:mapper/*.xml
   configuration:
     map-underscore-to-camel-case: true #驼峰命名转换
-    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+#    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
 
